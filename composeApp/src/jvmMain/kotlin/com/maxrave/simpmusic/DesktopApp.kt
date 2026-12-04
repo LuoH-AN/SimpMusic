@@ -230,7 +230,6 @@ fun runDesktopApp(args: Array<String> = emptyArray()) {
                 .get<DataStoreManager>()
                 .language
                 .first()
-                .substring(0..1)
         }
     changeLanguageNative(language)
 
@@ -398,8 +397,9 @@ fun runDesktopApp(args: Array<String> = emptyArray()) {
                 }
             },
         ) {
-            LaunchedEffect(window) {
-                DesktopFullscreen.attach(windowState)
+            DisposableEffect(window, windowState) {
+                DesktopFullscreen.attach(window, windowState)
+                onDispose { DesktopFullscreen.detach() }
             }
             // macOS: AWT starts the app in light Aqua, so the system title bar is white whatever
             // the theme. The appearance gives the title and AppKit dialogs the theme's colours; a
