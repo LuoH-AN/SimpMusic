@@ -65,6 +65,10 @@ jobs:
         if: ${{ !contains(github.event.head_commit.message, '[skip tests]') }}
         run: ./gradlew :kotlinYtmusicScraper:jvmTest --tests 'com.maxrave.kotlinytmusicscraper.extractor.PlayableStreamsTest' --build-cache --stacktrace
 
+      - name: Verify Lyricsfile parsing
+        if: ${{ !contains(github.event.head_commit.message, '[skip tests]') }}
+        run: ./gradlew :lyricsService:jvmTest --tests 'org.simpmusic.lyrics.parser.LyricsfileParserTest' --build-cache --stacktrace
+
       - name: Build installable APK
         run: ./gradlew :androidApp:assembleRelease -PisFullBuild=true --parallel --build-cache --stacktrace
 
