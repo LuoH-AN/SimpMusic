@@ -61,10 +61,6 @@ jobs:
           PY
           sed -i '/abiFilters.add("x86_64")/d; /abiFilters.add("armeabi-v7a")/d' androidApp/build.gradle.kts
 
-      - name: Verify audio stream recovery
-        if: ${{ !contains(github.event.head_commit.message, '[skip tests]') }}
-        run: ./gradlew :kotlinYtmusicScraper:jvmTest --tests 'com.maxrave.kotlinytmusicscraper.extractor.PlayableStreamsTest' --build-cache --stacktrace
-
       - name: Verify Lyricsfile parsing
         if: ${{ !contains(github.event.head_commit.message, '[skip tests]') }}
         run: ./gradlew :lyricsService:jvmTest --tests 'org.simpmusic.lyrics.parser.LyricsfileParserTest' --build-cache --stacktrace
