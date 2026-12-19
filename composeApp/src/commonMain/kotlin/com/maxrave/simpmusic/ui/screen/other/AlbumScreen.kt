@@ -130,6 +130,8 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import simpmusic.composeapp.generated.resources.Res
+import simpmusic.composeapp.generated.resources.play
+import simpmusic.composeapp.generated.resources.pause
 import simpmusic.composeapp.generated.resources.album
 import simpmusic.composeapp.generated.resources.album_length
 import simpmusic.composeapp.generated.resources.baseline_downloaded
@@ -539,7 +541,7 @@ fun AlbumScreen(
                                                                     )
                                                                     Spacer(modifier = Modifier.width(4.dp))
                                                                     Text(
-                                                                        text = if (isThisPlaying) "Pause" else "Play",
+                                                                        text = stringResource(if (isThisPlaying) Res.string.pause else Res.string.play),
                                                                         color = Color.Black,
                                                                         style = typo().labelLarge,
                                                                     )
@@ -743,7 +745,7 @@ fun AlbumScreen(
                                                             )
                                                             Spacer(modifier = Modifier.width(4.dp))
                                                             Text(
-                                                                text = if (isThisPlaying) "Pause" else "Play",
+                                                                text = stringResource(if (isThisPlaying) Res.string.pause else Res.string.play),
                                                                 color = Color.Black,
                                                                 style = typo().labelLarge,
                                                             )

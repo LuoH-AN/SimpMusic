@@ -225,7 +225,7 @@ fun EqualizerSection(viewModel: SettingsViewModel = koinViewModel()) {
                             // Nothing on disk records which preset is on: the name is read back off the
                             // curve, so dragging a band drops it to Custom by itself and a preset
                             // re-selects itself if the curve is ever put back on it.
-                            text = (activeOwn ?: activeBuiltIn)?.name ?: stringResource(Res.string.equalizer_preset_custom),
+                            text = (activeOwn ?: activeBuiltIn)?.displayName() ?: stringResource(Res.string.equalizer_preset_custom),
                             style = typo().bodyMedium,
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1,
@@ -477,7 +477,7 @@ private fun PresetMenuItem(
     onDelete: (() -> Unit)? = null,
 ) {
     DropdownMenuItem(
-        text = { Text(text = preset.name, style = typo().bodyMedium) },
+        text = { Text(text = preset.displayName(), style = typo().bodyMedium) },
         onClick = onClick,
         leadingIcon = {
             // The slot is filled either way, so the names hold one column

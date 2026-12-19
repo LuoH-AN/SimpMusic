@@ -46,6 +46,10 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import simpmusic.composeapp.generated.resources.Res
 import simpmusic.composeapp.generated.resources.media_quality
+import simpmusic.composeapp.generated.resources.quality_low
+import simpmusic.composeapp.generated.resources.quality_medium
+import simpmusic.composeapp.generated.resources.quality_high_opus
+import simpmusic.composeapp.generated.resources.quality_high_aac
 import simpmusic.composeapp.generated.resources.media_quality_artwork
 import simpmusic.composeapp.generated.resources.media_quality_audio_download
 import simpmusic.composeapp.generated.resources.media_quality_audio_mobile
@@ -66,8 +70,18 @@ import simpmusic.composeapp.generated.resources.smaller_artwork_mobile_descripti
 /** The kbps written in a `QUALITY` label ("Medium - 129kps"), or null. */
 internal fun qualityKbps(label: String): Int? = Regex("""(\d+)kps""").find(label)?.groupValues?.get(1)?.toIntOrNull()
 
-/** The name part of a `QUALITY` label: "High Opus - 256kps (YT Premium)" → "High Opus". */
-private fun qualityName(label: String): String = label.substringBefore(" - ")
+/** The name part of a `QUALITY` label, localized; unknown labels keep their English name. */
+@Composable
+private fun qualityName(label: String): String =
+    when (qualityNameRaw(label)) {
+        "Low" -> stringResource(Res.string.quality_low)
+        "Medium" -> stringResource(Res.string.quality_medium)
+        "High Opus" -> stringResource(Res.string.quality_high_opus)
+        "High AAC" -> stringResource(Res.string.quality_high_aac)
+        else -> qualityNameRaw(label)
+    }
+
+private fun qualityNameRaw(label: String): String = label.substringBefore(" - ")
 
 /**
  * Media quality, after Spotify's page of the same name: one list per network and for downloads, so

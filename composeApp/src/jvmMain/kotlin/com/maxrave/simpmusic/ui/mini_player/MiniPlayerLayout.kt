@@ -82,6 +82,9 @@ import com.maxrave.simpmusic.viewModel.UIEvent
 import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.koinInject
 import simpmusic.composeapp.generated.resources.Res
+import simpmusic.composeapp.generated.resources.play_something_to_see_controls
+import simpmusic.composeapp.generated.resources.no_track_playing
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 private fun MiniPlayerSeekBar(
@@ -723,13 +726,13 @@ fun EmptyMiniPlayerState() {
             verticalArrangement = Arrangement.Center,
         ) {
             Text(
-                text = "No track playing",
+                text = stringResource(Res.string.no_track_playing),
                 style = typo().bodyMedium.copy(fontSize = scaledSp(13)),
                 color = Color.White.copy(alpha = 0.6f),
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Play something to see controls",
+                text = stringResource(Res.string.play_something_to_see_controls),
                 style = typo().bodySmall.copy(fontSize = scaledSp(11)),
                 color = Color.White.copy(alpha = 0.4f),
             )

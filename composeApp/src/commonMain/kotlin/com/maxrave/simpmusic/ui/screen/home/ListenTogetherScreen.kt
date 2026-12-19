@@ -123,6 +123,12 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import simpmusic.composeapp.generated.resources.Res
+import simpmusic.composeapp.generated.resources.lt_default_server_name
+import simpmusic.composeapp.generated.resources.lt_share_prefix
+import simpmusic.composeapp.generated.resources.lt_default_server_region
+import simpmusic.composeapp.generated.resources.playback_resumes_when_ready
+import simpmusic.composeapp.generated.resources.waiting_for_people
+import simpmusic.composeapp.generated.resources.waiting_for_everyone
 import simpmusic.composeapp.generated.resources.listen_together
 import simpmusic.composeapp.generated.resources.lt_already_in_room
 import simpmusic.composeapp.generated.resources.lt_background_warning
@@ -246,8 +252,9 @@ fun ListenTogetherScreen(
 
         val copyCode: () -> Unit = { state.roomCode?.let { clipboard.setText(AnnotatedString(it)) } }
         val shareTitle = stringResource(Res.string.listen_together)
+        val sharePrefix = stringResource(Res.string.lt_share_prefix)
         val shareCode: () -> Unit = {
-            state.roomCode?.let { shareUrl(title = shareTitle, url = "$SHARE_PREFIX$it\n${listenTogetherLink(it)}") }
+            state.roomCode?.let { shareUrl(title = shareTitle, url = "$sharePrefix$it\n${listenTogetherLink(it)}") }
         }
         val showQr: () -> Unit = { showingQrFor = state.roomCode }
         val openSettings: () -> Unit = { navController.navigate(ListenTogetherSettingsDestination) }
@@ -545,9 +552,6 @@ private fun CreditFooter() {
     }
 }
 
-/** Prefix for the share button; the code alone means nothing to the recipient. */
-private const val SHARE_PREFIX = "Join my SimpMusic room with code "
-
 // ───────────────────────────────── structure ─────────────────────────────────
 
 /** Status-bar inset + the 8.dp above the button + its own 48.dp. */
@@ -657,7 +661,7 @@ private fun ConnectionLine(
         Column(Modifier.weight(1f)) {
             Text(label, style = typo().bodyMedium, color = accent, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
-                "The Meowery · Poland",
+                "${stringResource(Res.string.lt_default_server_name)} · ${stringResource(Res.string.lt_default_server_region)}",
                 style = typo().bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -778,12 +782,17 @@ private fun BufferBanner(names: List<String>) {
     Surface(tint = MaterialTheme.colorScheme.tertiary) {
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
             Text(
-                text = if (names.isEmpty()) "Waiting for everyone" else "Waiting for ${names.joinToString(", ")}",
+                text =
+                    if (names.isEmpty()) {
+                        stringResource(Res.string.waiting_for_everyone)
+                    } else {
+                        stringResource(Res.string.waiting_for_people, names.joinToString(", "))
+                    },
                 style = typo().bodyMedium,
                 color = MaterialTheme.colorScheme.tertiary,
             )
             Text(
-                "Playback resumes when everyone is ready",
+                stringResource(Res.string.playback_resumes_when_ready),
                 style = typo().bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
