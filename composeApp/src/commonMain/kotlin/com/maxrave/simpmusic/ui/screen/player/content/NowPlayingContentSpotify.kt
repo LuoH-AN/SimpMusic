@@ -153,6 +153,8 @@ import com.maxrave.simpmusic.ui.component.hasTiming
 import com.maxrave.simpmusic.ui.component.lyrics.ShareLyricsSheet
 import com.maxrave.simpmusic.ui.component.lyrics.toShareLyricsLines
 import com.maxrave.simpmusic.ui.component.rememberHolderPainter
+import com.maxrave.simpmusic.ui.component.agent.AgentMark
+import com.maxrave.simpmusic.ui.component.agent.petGround
 import com.maxrave.simpmusic.ui.icon.AvTimer
 import com.maxrave.simpmusic.ui.icon.CommentOutline
 import com.maxrave.simpmusic.ui.icon.Forward5
@@ -356,8 +358,8 @@ fun NowPlayingContentSpotify(
                         beyondViewportPageCount = 1,
                         userScrollEnabled = !isRepeatOne && state.artworkQueue.isNotEmpty(),
                         key = { idx ->
-                            val vid = state.artworkQueue.getOrNull(idx)?.videoId.orEmpty()
-                            "artwork_${vid}_$idx"
+                            val track = state.artworkQueue.getOrNull(idx)
+                            track?.rowId?.takeIf { it != 0L } ?: "artwork_${track?.videoId.orEmpty()}_$idx"
                         },
                     ) { page ->
                         val pageTrack = state.artworkQueue.getOrNull(page)
@@ -969,7 +971,8 @@ fun NowPlayingContentSpotify(
                                                         .value
                                                         .toInt()
                                                 }
-                                        }.aspectRatio(1f),
+                                        }.petGround()
+                                        .aspectRatio(1f),
                             )
 
                             // Spotify-style current lyric line — vertically centered in the gap
@@ -1147,6 +1150,14 @@ fun NowPlayingContentSpotify(
                                                                 contentDescription = stringResource(Res.string.comments),
                                                             )
                                                         }
+                                                    }
+                                                }
+                                                if (state.hasAgent) {
+                                                    IconButton(
+                                                        modifier = Modifier.size(24.dp).clip(CircleShape),
+                                                        onClick = actions.onShowAgent,
+                                                    ) {
+                                                        AgentMark(tint = Color.White)
                                                     }
                                                 }
                                             }

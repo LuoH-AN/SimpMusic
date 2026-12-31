@@ -180,6 +180,8 @@ class NowPlayingContentState(
      * at startup is still being rebuilt: the same id the comments sheet uses.
      */
     val videoId: String? = null,
+    /** Whether Settings has the agent on, and so its button stands beside Comments. */
+    val hasAgent: Boolean = false,
 )
 
 /**
@@ -189,7 +191,6 @@ class NowPlayingContentState(
 @Stable
 class NowPlayingContentActions(
     val onUIEvent: (UIEvent) -> Unit,
-    val onSeekToQueueIndex: (Int) -> Unit,
     val onArtworkBitmap: (ImageBitmap) -> Unit,
     val onSliderChange: (Float) -> Unit,
     val onSliderChangeFinished: () -> Unit,
@@ -205,6 +206,8 @@ class NowPlayingContentActions(
     val onShowComments: () -> Unit,
     /** Opens the comments sheet with [draft] already in its box (the SoundCloud style's emoji). */
     val onWriteComment: (draft: String) -> Unit,
+    /** Opens the agent's chat about the song that plays. */
+    val onShowAgent: () -> Unit,
     val onShowFullscreenLyrics: () -> Unit,
     val onShowVoteDialog: () -> Unit,
     /** Writes the lyrics timing offset — the same value Settings › Lyrics edits. */
@@ -212,10 +215,5 @@ class NowPlayingContentActions(
     val onEnterFullscreenVideo: () -> Unit,
     val onDismiss: () -> Unit,
     val onToolbarVisibilityChange: (Boolean) -> Unit,
-    /** Reorders the queue. `from`/`to` are absolute indices into [NowPlayingContentState.artworkQueue]. */
-    val onMoveQueueItem: (from: Int, to: Int) -> Unit,
-    /** Removes one queue entry. `index` is an absolute index into [NowPlayingContentState.artworkQueue]. */
-    val onRemoveQueueItem: (index: Int) -> Unit,
-    /** Opens the full song sheet for one queue entry; `index` is absolute, as above. */
-    val onQueueItemMore: (index: Int, track: Track) -> Unit,
+    val onQueueItemMore: (Track) -> Unit,
 )

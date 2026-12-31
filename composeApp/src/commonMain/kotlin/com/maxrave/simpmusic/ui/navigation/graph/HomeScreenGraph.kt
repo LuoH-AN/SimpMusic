@@ -19,8 +19,16 @@
 
 package com.maxrave.simpmusic.ui.navigation.graph
 
+import com.maxrave.simpmusic.ui.navigation.destination.home.AgentMemoryDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.AndroidAutoDestination
+import com.maxrave.simpmusic.ui.screen.home.AgentMemoryScreen
 import com.maxrave.simpmusic.ui.screen.home.AndroidAutoScreen
+import com.maxrave.simpmusic.ui.navigation.destination.home.WatchAddMusicDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.WatchDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.WatchLibraryDestination
+import com.maxrave.simpmusic.ui.screen.home.watch.WatchAddMusicScreen
+import com.maxrave.simpmusic.ui.screen.home.watch.WatchLibraryScreen
+import com.maxrave.simpmusic.ui.screen.home.watch.WatchScreen
 import com.maxrave.simpmusic.ui.navigation.destination.home.ScrobblingDestination
 import com.maxrave.simpmusic.ui.screen.home.ScrobblingScreen
 import androidx.compose.foundation.layout.PaddingValues
@@ -62,8 +70,32 @@ fun NavGraphBuilder.homeScreenGraph(
             navController = navController,
         )
     }
+    screen<AgentMemoryDestination> {
+        AgentMemoryScreen(
+            innerPadding = innerPadding,
+            navController = navController,
+        )
+    }
     screen<AndroidAutoDestination> {
         AndroidAutoScreen(
+            innerPadding = innerPadding,
+            navController = navController,
+        )
+    }
+    screen<WatchDestination> {
+        WatchScreen(
+            innerPadding = innerPadding,
+            navController = navController,
+        )
+    }
+    screen<WatchAddMusicDestination> {
+        WatchAddMusicScreen(
+            innerPadding = innerPadding,
+            navController = navController,
+        )
+    }
+    screen<WatchLibraryDestination> {
+        WatchLibraryScreen(
             innerPadding = innerPadding,
             navController = navController,
         )

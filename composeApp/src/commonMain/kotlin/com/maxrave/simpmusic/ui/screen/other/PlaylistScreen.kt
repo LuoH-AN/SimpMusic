@@ -109,6 +109,8 @@ import com.maxrave.simpmusic.extension.barBlurStyle
 import com.maxrave.simpmusic.extension.titleMarquee
 import com.maxrave.simpmusic.ui.component.DownloadingIndicator
 import com.maxrave.domain.data.entities.DownloadState
+import com.maxrave.domain.data.entities.WatchItemKind
+import com.maxrave.domain.data.model.watch.WatchPick
 import com.maxrave.domain.data.model.browse.album.Track
 import com.maxrave.domain.utils.toSongEntity
 import com.maxrave.logger.Logger
@@ -1277,20 +1279,20 @@ fun PlaylistScreen(
                         count = selectedIds.size,
                         onDismiss = { showSelectionSheet = false },
                         onPlayNext = {
-                            selectionViewModel.playNext(selectedIds)
+                            selectionViewModel.playNext(selectedIds, tracks)
                             selectionState.exit()
                         },
                         onAddToQueue = {
-                            selectionViewModel.addToQueue(selectedIds)
+                            selectionViewModel.addToQueue(selectedIds, tracks)
                             selectionState.exit()
                         },
                         onAddToPlaylist = { showSelectionAddToPlaylist = true },
                         onDownload = {
-                            selectionViewModel.download(selectedIds)
+                            selectionViewModel.download(selectedIds, tracks)
                             selectionState.exit()
                         },
                         onAddToFavorite = {
-                            selectionViewModel.addToFavorite(selectedIds)
+                            selectionViewModel.addToFavorite(selectedIds, tracks)
                             selectionState.exit()
                         },
                     )
@@ -1304,7 +1306,7 @@ fun PlaylistScreen(
                         listYouTubePlaylist = emptyList(),
                         onDismiss = { showSelectionAddToPlaylist = false },
                         onClick = { playlist ->
-                            selectionViewModel.addToPlaylist(playlist.id, selectedIds)
+                            selectionViewModel.addToPlaylist(playlist.id, selectedIds, tracks)
                             selectionState.exit()
                         },
                         onYTPlaylistClick = {},
@@ -1344,6 +1346,8 @@ fun PlaylistScreen(
                             viewModel.updatePlaylistTitle(newTitle, data.id)
                         },
                         onAddToQueue = if (data.isRadio) null else addToQueue,
+                        watchPick =
+                            if (data.isRadio) null else WatchPick(WatchItemKind.YOUTUBE, data.id, data.title, thumbnail = data.thumbnail),
                         shareCard =
                             ShareCardItem(
                                 title = data.title,

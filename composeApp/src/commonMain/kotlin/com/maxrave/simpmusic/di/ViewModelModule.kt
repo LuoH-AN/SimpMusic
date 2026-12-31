@@ -19,7 +19,10 @@
 
 package com.maxrave.simpmusic.di
 
+import com.maxrave.simpmusic.ui.component.agent.AgentDraft
 import com.maxrave.simpmusic.viewModel.AndroidAutoViewModel
+import com.maxrave.simpmusic.viewModel.WatchMusicViewModel
+import com.maxrave.simpmusic.viewModel.WatchViewModel
 import com.maxrave.simpmusic.ui.tips.FeatureTipCoordinator
 import com.maxrave.simpmusic.viewModel.AlbumViewModel
 import com.maxrave.simpmusic.utils.VersionManager
@@ -30,6 +33,7 @@ import com.maxrave.simpmusic.viewModel.ListenTogetherViewModel
 import com.maxrave.simpmusic.viewModel.ArtistViewModel
 import com.maxrave.simpmusic.viewModel.BrowseViewModel
 import com.maxrave.simpmusic.viewModel.BrowserLoginViewModel
+import com.maxrave.simpmusic.viewModel.AgentViewModel
 import com.maxrave.simpmusic.viewModel.CommentsViewModel
 import com.maxrave.simpmusic.viewModel.FindLyricsViewModel
 import com.maxrave.simpmusic.viewModel.LyricsSourcesViewModel
@@ -81,6 +85,7 @@ val viewModelModule =
                 get(),
                 get(),
                 get(),
+                get(),
             )
         }
         // The one tooltip coordinator for every window and screen.
@@ -106,6 +111,8 @@ val viewModelModule =
         viewModel { LibrarySyncPhoneViewModel(get()) }
         viewModel { BrowserLoginViewModel(get()) }
         viewModel { CommentsViewModel(get(), get()) }
+        single { AgentDraft() }
+        viewModel { AgentViewModel(get(), get(), get(), get(), get(), get(), get()) }
         viewModel { LyricsSourcesViewModel(get()) }
         viewModel { BlockedContentViewModel(get(), get()) }
         viewModel { RecognitionHistoryViewModel(get()) }
@@ -130,10 +137,12 @@ val viewModelModule =
                 get(),
                 get(),
                 get(),
+                get(),
             )
         }
         viewModel {
             LibraryDynamicPlaylistViewModel(
+                get(),
                 get(),
                 get(),
                 get(),
@@ -166,6 +175,8 @@ val viewModelModule =
         }
         viewModel {
             SettingsViewModel(
+                get(),
+                get(),
                 get(),
                 get(),
                 get(),
@@ -240,6 +251,7 @@ val viewModelModule =
                 get(),
                 get(),
                 get(),
+                get(),
             )
         }
         viewModel {
@@ -287,7 +299,14 @@ val viewModelModule =
             MediaQualityViewModel(get())
         }
         viewModel {
-            AndroidAutoViewModel(get(), get(), get(), get(), getOrNull())
+            AndroidAutoViewModel(get(), get(), get(), get())
+        }
+        viewModel {
+            // The installer comes with :watchLink, which only the Full Android build has.
+            WatchViewModel(get(), getOrNull(), get())
+        }
+        viewModel {
+            WatchMusicViewModel(get(), get(), get(), get(), get(), get())
         }
         viewModel {
             ListenTogetherViewModel(

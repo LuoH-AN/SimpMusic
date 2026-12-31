@@ -107,6 +107,7 @@ import com.maxrave.simpmusic.ui.component.BlurredPicture
 import com.maxrave.simpmusic.ui.component.LyricText
 import com.maxrave.simpmusic.ui.component.ExplicitBadge
 import com.maxrave.simpmusic.ui.component.LiquidGlassIconButton
+import com.maxrave.simpmusic.ui.component.agent.petGround
 import com.maxrave.simpmusic.ui.component.LyricsFlowBackground
 import com.maxrave.simpmusic.ui.component.rememberAnimatedLyricsBackground
 import com.maxrave.simpmusic.ui.component.rememberHolderPainter
@@ -471,8 +472,8 @@ private fun AppleMusicMainView(
                 beyondViewportPageCount = 1,
                 userScrollEnabled = !isRepeatOne && state.artworkQueue.isNotEmpty(),
                 key = { idx ->
-                    val vid = state.artworkQueue.getOrNull(idx)?.videoId.orEmpty()
-                    "appleMusicArtwork_${vid}_$idx"
+                    val track = state.artworkQueue.getOrNull(idx)
+                    track?.rowId?.takeIf { it != 0L } ?: "appleMusicArtwork_${track?.videoId.orEmpty()}_$idx"
                 },
             ) { page ->
                 AppleMusicArtworkPage(
@@ -527,6 +528,9 @@ private fun AppleMusicMainView(
                 )
             }
         }
+
+        // Where the still cover ends, also under a taller clip: what is below that is the title's.
+        Spacer(Modifier.fillMaxWidth().height(topInset + artworkHeight).petGround())
 
         // The wash under the status bar: as dark as the sleeve's own top band is bright, 16%–65%,
         // so a dark cover is left almost untouched and a bright one still carries white icons.

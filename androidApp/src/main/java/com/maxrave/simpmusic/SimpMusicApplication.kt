@@ -44,6 +44,7 @@ import com.maxrave.logger.Logger
 import com.maxrave.simpmusic.di.viewModelModule
 import com.maxrave.simpmusic.service.backup.AutoBackupScheduler
 import com.maxrave.simpmusic.service.sync.LibrarySyncScheduler
+import com.maxrave.simpmusic.utils.MixCoverInterceptor
 import com.maxrave.simpmusic.utils.NetworkFirstInterceptor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -60,11 +61,11 @@ import org.koin.core.component.get
 import org.koin.core.component.inject
 import org.koin.core.context.loadKoinModules
 import org.koin.core.context.startKoin
-import com.maxrave.simpmusic.carlights.carLightsModule
 import org.koin.core.logger.Level
 import org.simpmusic.crashlytics.configCrashlytics
 import org.simpmusic.discord.configDiscord
 import org.simpmusic.lastfm.configLastfm
+import org.simpmusic.watchlink.watchLinkModule
 import java.io.File
 import java.lang.reflect.Field
 import com.maxrave.simpmusic.utils.SmallerArtworkInterceptor
@@ -97,8 +98,8 @@ class SimpMusicApplication :
                     isDevBuild = BuildConfig.DEBUG,
                 ),
             )
+            loadKoinModules(watchLinkModule)
             loadKoinModules(viewModelModule)
-            loadKoinModules(carLightsModule)
         }
         // provide custom configuration
         val workConfig =
@@ -158,6 +159,7 @@ class SimpMusicApplication :
             ImageLoader
                 .Builder(context)
                 .components {
+                    add(MixCoverInterceptor())
                     add(SmallerArtworkInterceptor())
                     add(NetworkFirstInterceptor { imageLoader })
                     add(

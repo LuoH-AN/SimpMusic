@@ -26,6 +26,7 @@ import com.maxrave.domain.data.entities.PodcastsEntity
 import com.maxrave.domain.data.model.playback.TrackPosition
 import com.maxrave.domain.data.model.podcast.PodcastBrowse
 import com.maxrave.domain.data.model.searchResult.songs.Artist
+import com.maxrave.domain.data.model.searchResult.songs.Thumbnail
 import com.maxrave.domain.mediaservice.handler.PlaylistType
 import com.maxrave.domain.mediaservice.handler.QueueData
 import com.maxrave.domain.repository.PlaybackPositionRepository
@@ -104,6 +105,16 @@ class PodcastViewModel(
     private val _isFavorite = MutableStateFlow(false)
     val isFavorite: StateFlow<Boolean> = _isFavorite.asStateFlow()
 
+    init {
+        whenAgentSaves {
+            val row = podcastRepository.getPodcast(_podcastEntity.value?.podcastId ?: return@whenAgentSaves).firstOrNull()
+            if (row != null && _podcastEntity.value?.podcastId == row.podcastId) {
+                _isFavorite.value = row.isFavorite
+                _podcastEntity.update { it?.copy(isFavorite = row.isFavorite) }
+            }
+        }
+    }
+
     fun clearPodcastBrowse() {
         _uiState.value = PodcastUIState.Loading
         _podcastEntity.value = null
@@ -172,7 +183,12 @@ class PodcastViewModel(
                                                     name = podcastWithEpisodes.podcast.authorName,
                                                 ),
                                             authorThumbnail = podcastWithEpisodes.podcast.authorThumbnail,
-                                            thumbnail = listOf(),
+                                            thumbnail =
+                                                listOfNotNull(
+                                                    podcastWithEpisodes.podcast.thumbnail?.let {
+                                                        Thumbnail(height = 544, url = it, width = 544)
+                                                    },
+                                                ),
                                             description = podcastWithEpisodes.podcast.description,
                                             listEpisode = episodes,
                                         )
@@ -371,7 +387,8 @@ class PodcastViewModel(
             }
 
             is PodcastUIEvent.Share -> {
-                val url = "https://music.youtube.com/playlist?list=${event.podcastId}"
+                // MPSP names the podcast's page; a link takes the playlist id behind it.
+                val url = "https://music.youtube.com/playlist?list=${event.podcastId.removePrefix("MPSP")}"
                 shareUrl(
                     title = getString(Res.string.share_url),
                     url = url,
