@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_turntable_label">唱片机</string>
+    <string name="widget_turntable_description">显示专辑封面，支持播放和切歌</string>
+    <string name="widget_playlists_label">播放列表</string>
+    <string name="widget_playlists_description">在最近添加的音乐上方显示当前播放内容和控制按钮</string>
+    <string name="widget_insights_label">听歌统计</string>
+    <string name="widget_insights_description">听歌时长、播放次数，以及最近 30 天的热门歌曲和艺术家</string>
+    <string name="widget_insights_time">听歌时长</string>
+    <string name="widget_insights_plays">播放次数</string>
+    <string name="widget_insights_top_songs">热门歌曲 · 30 天</string>
+    <string name="widget_insights_top_artists">热门艺术家 · 30 天</string>
+    <string name="widget_recently_added">最近添加</string>
+    <string name="qs_tile_recognize_song">识别歌曲</string>
+</resources>

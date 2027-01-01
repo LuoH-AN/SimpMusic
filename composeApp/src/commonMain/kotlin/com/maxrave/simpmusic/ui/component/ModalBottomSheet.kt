@@ -94,6 +94,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import simpmusic.composeapp.generated.resources.lyrics_contributed_by
 import simpmusic.composeapp.generated.resources.share_as_image
 import com.maxrave.simpmusic.ui.icon.Photo
 import com.maxrave.simpmusic.ui.component.share.ShareItemSheet
@@ -115,6 +116,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -165,6 +167,8 @@ import com.maxrave.domain.data.entities.PlaylistEntity
 import com.maxrave.domain.data.entities.SongEntity
 import com.maxrave.domain.data.model.browse.album.Track
 import com.maxrave.domain.data.model.download.DownloadProgress
+import com.maxrave.domain.data.model.home.SpeedDialKind
+import com.maxrave.domain.data.model.home.SpeedDialPin
 import com.maxrave.domain.data.model.searchResult.playlists.PlaylistsResult
 import com.maxrave.domain.data.model.searchResult.songs.Artist
 import com.maxrave.domain.manager.DataStoreManager
@@ -941,6 +945,35 @@ fun InfoPlayerBottomSheet(
                         textAlign = TextAlign.Center,
                     )
 
+                    // Only lyrics that come from SimpMusic Lyrics under a name have one.
+                    screenDataState.lyricsData?.lyrics?.contributor?.let { contributor ->
+                        Text(
+                            text = stringResource(Res.string.lyrics_contributed_by),
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 10.dp),
+                            textAlign = TextAlign.Center,
+                            style = typo().labelMedium,
+                            color = rememberSurfaceDarkColors().content,
+                        )
+                        Text(
+                            text = contributor,
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .wrapContentHeight(align = Alignment.CenterVertically)
+                                    .titleMarquee(
+                                        iterations = Int.MAX_VALUE,
+                                        animationMode = MarqueeAnimationMode.Immediately,
+                                    ).focusable()
+                                    .padding(horizontal = 10.dp),
+                            style = typo().bodyMedium,
+                            maxLines = 1,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+
                     Text(
                         text = stringResource(Res.string.plays),
                         modifier =
@@ -1427,6 +1460,11 @@ fun NowPlayingBottomSheet(
                         viewModel.resetPlaylists()
                         addToAPlaylist = true
                     }
+                    PinToSpeedDialAction(
+                        uiState.songUIState
+                            .takeIf { it.videoId.isNotEmpty() }
+                            ?.let { SpeedDialPin(SpeedDialKind.SONG, it.videoId, it.title, it.listArtists, it.thumbnails) },
+                    )
                     // A queue row is already in the queue: its own rows above move it instead.
                     if (queueRowId == null) {
                         ActionButton(
@@ -1905,6 +1943,7 @@ fun ActionButton(
     textColor: Color? = null,
     iconColor: Color = Color.Unspecified,
     enable: Boolean = true,
+    iconRotation: Float = 0f,
     onClick: () -> Unit,
 ) {
     val c = rememberSurfaceDarkColors()
@@ -1928,7 +1967,8 @@ fun ActionButton(
                 modifier =
                     Modifier
                         .wrapContentSize(Alignment.Center)
-                        .padding(12.dp),
+                        .padding(12.dp)
+                        .rotate(iconRotation),
                 colorFilter =
                     if (enable) {
                         ColorFilter.tint(resolvedIconColor)
@@ -2907,6 +2947,7 @@ fun PlaylistBottomSheet(
     shareCard: ShareCardItem? = null,
     // What "Download to watch" sends; null hides the row. A radio has no end to download to.
     watchPick: WatchPick? = saveAs?.takeIf { !it.id.isEndlessQueueId() }?.toWatchChoice()?.pick,
+    speedDialPin: SpeedDialPin? = saveAs?.toSpeedDialPin(),
     localPlaylistRepository: LocalPlaylistRepository = koinInject(),
     playlistRepository: PlaylistRepository = koinInject(),
 ) {
@@ -3057,6 +3098,7 @@ fun PlaylistBottomSheet(
                         hideModalBottomSheet()
                     }
                 }
+                PinToSpeedDialAction(speedDialPin)
                 DownloadToWatchAction(watchPick)
                 val shareTitle = stringResource(Res.string.share)
                 ActionButton(icon = SimpIcons.Share, text = Res.string.share) {
@@ -3102,6 +3144,7 @@ fun LocalPlaylistBottomSheet(
     shareCard: ShareCardItem? = null,
     // What "Download to watch" sends; null hides the row.
     watchPick: WatchPick? = null,
+    speedDialPin: SpeedDialPin? = null,
 ) {
     val coroutineScope = rememberCoroutineScope()
     var showEditTitle by remember { mutableStateOf(false) }
@@ -3237,6 +3280,7 @@ fun LocalPlaylistBottomSheet(
                     ) {
                         onAddToQueue()
                     }
+                    PinToSpeedDialAction(speedDialPin)
                     ActionButton(
                         icon =
                             if (ytPlaylistId != null) {

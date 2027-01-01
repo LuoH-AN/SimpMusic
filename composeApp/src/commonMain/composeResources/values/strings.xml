@@ -207,6 +207,7 @@
     <string name="streaming_data_provider_piped">Streaming data provider (Piped)</string>
     <string name="itag">Itag</string>
     <string name="extract_source">Extract source</string>
+    <string name="lyrics_contributed_by">Lyrics contributed by</string>
     <string name="mime_type">Mime Type</string>
     <string name="bitrate">Bitrate</string>
     <string name="warning">Warning</string>
@@ -719,7 +720,7 @@
     <string name="exa_api_key_message">What SimpMusic looks up for you on the web is sent to Exa. Get a key at exa.ai. Save it empty to remove it.</string>
     <string name="invalid_api_key">Invalid API key</string>
     <string name="custom_ai_model_id">Custom AI model ID</string>
-    <string name="default_models">Default models are "gemini-3.6-flash" and "gpt-4o"</string>
+    <string name="default_models" translatable="false">Default models are "gemini-3.6-flash" and "gpt-4o"</string>
     <string name="invalid">Invalid</string>
     <string name="ai_model_id_required">Required for this provider</string>
     <string name="default_model_kilo">Default model is "kilo-auto/free"</string>
@@ -1889,6 +1890,10 @@
     <string name="watch_phone_first_hint">SimpMusic %1$s is out. The watch app has to be the same version as the one on this phone</string>
     <string name="watch_update_title">Update your watch</string>
     <string name="watch_update_text">Your watch has SimpMusic %1$s. This phone has %2$s. Both need the same version.</string>
+    <string name="speed_dial">Speed dial</string>
+    <string name="pin_to_speed_dial">Pin to Speed dial</string>
+    <string name="unpin_from_speed_dial">Unpin from Speed dial</string>
+    <string name="speed_dial_full">Pin to Speed dial (it is full)</string>
     <string name="size_mb">%1$d MB</string>
     <string name="size_gb">%1$s GB</string>
 </resources>

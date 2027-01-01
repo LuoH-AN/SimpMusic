@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library">媒體庫</string>
+    <string name="offline">離線</string>
+    <string name="shuffle_downloads">隨機播放已下載的歌曲</string>
+    <plurals name="songs_on_this_watch">
+        <item quantity="other">此手錶上有 %1$d 首歌曲</item>
+    </plurals>
+    <plurals name="songs">
+        <item quantity="other">%1$d 首歌曲</item>
+    </plurals>
+    <string name="songs_ready">%1$d/%2$d 首歌曲</string>
+    <string name="downloading">正在下載 %1$d/%2$d</string>
+    <string name="waiting_for_wifi">正在等待 Wi-Fi</string>
+    <string name="favorites">喜歡的歌曲</string>
+    <string name="single_songs">歌曲</string>
+    <string name="smart_downloads">智慧下載</string>
+    <string name="downloaded">已下載</string>
+    <string name="no_music_yet">暫無音樂</string>
+    <string name="no_music_yet_hint">在手機上開啟 SimpMusic，選擇要新增到此手錶的音樂</string>
+    <string name="play">播放</string>
+    <string name="pause">暫停</string>
+    <string name="next">下一首</string>
+    <string name="previous">上一首</string>
+    <string name="shuffle">隨機播放</string>
+    <string name="repeat">循環播放</string>
+    <string name="like">新增到喜歡的歌曲</string>
+    <string name="unlike">從喜歡的歌曲中移除</string>
+    <string name="more">更多</string>
+    <string name="volume">音量</string>
+    <string name="volume_up">增大音量</string>
+    <string name="volume_down">減小音量</string>
+    <string name="nothing_playing">暫無播放內容</string>
+    <string name="nothing_playing_hint">向右滑動以選擇音樂</string>
+    <string name="queue">佇列</string>
+    <plurals name="songs_left">
+        <item quantity="other">剩餘 %1$d 首歌曲</item>
+    </plurals>
+    <string name="sleep_timer">睡眠計時器</string>
+    <string name="off">關閉</string>
+    <string name="end_of_song">當前歌曲結束時</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d 分鐘</item>
+    </plurals>
+    <plurals name="minutes_left">
+        <item quantity="other">剩餘 %1$d 分鐘</item>
+    </plurals>
+    <string name="play_on">播放裝置</string>
+    <string name="this_watch">此手錶</string>
+    <string name="length_hours">%1$d 小時 %2$d 分鐘</string>
+    <string name="length_minutes">%1$d 分鐘</string>
+    <string name="songs_and_length">%1$s，%2$s</string>
+    <string name="download">下載</string>
+    <string name="remove_download">移除下載</string>
+    <string name="settings">設定</string>
+    <string name="not_signed_in">未登入</string>
+    <string name="not_signed_in_hint">請在手機上登入 SimpMusic</string>
+    <string name="version">版本 %1$s</string>
+    <string name="storage">儲存空間</string>
+    <string name="storage_free">可用空間 %1$s</string>
+    <string name="storage_music">音樂</string>
+    <string name="storage_other">其他內容</string>
+    <string name="storage_unused">可用空間</string>
+    <string name="remove_all_downloads">移除全部下載</string>
+    <string name="remove_all_title">移除全部下載？</string>
+    <string name="delete_title">刪除 %1$s？</string>
+    <string name="delete_text">釋放 %1$s 空間，仍保留在媒體庫中</string>
+    <string name="update_needed">需要更新</string>
+    <string name="update_needed_hint">請透過手機上的 SimpMusic 更新此應用</string>
+</resources>
